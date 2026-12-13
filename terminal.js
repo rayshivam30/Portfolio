@@ -22,6 +22,7 @@
     row.append(...parts);
     output.append(row);
     if (output.childElementCount > 150) output.firstElementChild.remove();
+    return row;
   }
 
   function label(text, className) {
@@ -76,7 +77,7 @@
     if (history.length > 50) history.shift();
     cursor = history.length;
     input.value = draft = "";
-    line(label("$ " + text, "term-echo"));
+    const echo = line(label("$ " + text, "term-echo"));
     const [command, ...args] = text.toLowerCase().split(/\s+/);
     switch (command) {
       case "help":
@@ -125,8 +126,12 @@
       default:
         line("Unknown command. Try ", suggestion("help"), ".");
     }
-    output.scrollTop = output.scrollHeight;
-    if (dialog.open) input.focus();
+    if (!dialog.open) return;
+    // Start long responses at the command, even if only a few lines fit.
+    if (echo.isConnected) {
+      output.scrollTop += echo.getBoundingClientRect().top - output.getBoundingClientRect().top;
+    }
+    if (input.autofocus) input.focus({ preventScroll: true });
   }
 
   form.addEventListener("submit", event => {

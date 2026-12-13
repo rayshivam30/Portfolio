@@ -72,10 +72,23 @@
     });
   }
 
-  function openTerminal() {
+  // A phone keyboard can shrink and pan the visible area without resizing the page.
+  const viewport = window.visualViewport;
+  function fitTerminal() {
+    if (!viewport || !terminal.open) return;
+    terminal.style.setProperty("--view-top", viewport.offsetTop + "px");
+    terminal.style.setProperty("--view-height", viewport.height + "px");
+  }
+  viewport?.addEventListener("resize", fitTerminal);
+  viewport?.addEventListener("scroll", fitTerminal);
+
+  function openTerminal(event) {
     setMenu(false);
+    const touch = event.pointerType === "touch" || matchMedia("(pointer: coarse), (max-width: 760px)").matches;
+    // Otherwise showModal focuses the close button, leaving the keyboard hidden.
+    terminal.querySelector("#command").autofocus = event.type === "keydown" || !touch;
     terminal.showModal();
-    document.querySelector("#command").focus();
+    fitTerminal();
   }
   document.querySelector("#computer").addEventListener("click", openTerminal);
   document.querySelector(".terminal-link").addEventListener("click", openTerminal);
@@ -83,7 +96,7 @@
     if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k" && !viewer.open) {
       event.preventDefault();
       if (terminal.open) terminal.close();
-      else openTerminal();
+      else openTerminal(event);
     }
   });
   if (navigator.platform.includes("Mac")) document.querySelector("kbd").textContent = "⌘ K";
