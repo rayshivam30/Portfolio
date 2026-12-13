@@ -133,17 +133,26 @@
           <div class="project-copy">
             <h3><a class="project-open" href="https://github.com/rayshivam30/signaldesk">SignalDesk <svg class="icon" aria-hidden="true"><use href="#up-right"/></svg></a></h3>
             <p>A shared support inbox where agents track reply deadlines and customers can follow their tickets.</p>
-            <ul class="tags"><li>ASP.NET Core</li><li>React</li><li>PostgreSQL</li><li>SignalR</li></ul>
+            <ul class="tags"><li>C#</li><li>ASP.NET Core</li><li>React</li><li>PostgreSQL</li><li>SignalR</li></ul>
           </div>
           <template>
             <div class="project-links">
               <a class="button primary" href="https://github.com/rayshivam30/signaldesk" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#github"/></svg> Source code</a>
             </div>
-            <p>Agents can filter the queue by ownership or deadline, leave private notes, and send replies to the customer portal. SignalR keeps the queue up to date as teammates work.</p>
-            <p>Optional AI drafts cite knowledge base articles. The agent reviews the sources and edits the reply before sending it.</p>
             <div class="gallery">
-              <a href="assets/projects/queue.png" target="_blank" rel="noopener">Ticket queue with priority, owner and deadline filters</a>
-              <a href="assets/projects/analytics.png" target="_blank" rel="noopener">Team workload, response times and ticket volume</a>
+              <a href="assets/projects/queue.png" target="_blank" rel="noopener">Ticket queue and ownership filters</a>
+              <a href="assets/projects/analytics.png" target="_blank" rel="noopener">Team workload and response times</a>
+            </div>
+            <div class="project-story">
+              <p>I built a shared ticket queue that updates through SignalR as agents assign requests and send replies. Customers can follow each conversation in their own portal.</p>
+              <p>AI drafts link to the help articles they draw on, so agents can check the sources before sending a reply.</p>
+              <h3>Tech stack</h3>
+              <dl class="project-stack">
+                <dt>Backend</dt><dd>C#, ASP.NET Core 10, EF Core, SignalR</dd>
+                <dt>Frontend</dt><dd>React 19, TypeScript, TanStack Query, Zustand</dd>
+                <dt>Data</dt><dd>PostgreSQL, Redis, OpenSearch</dd>
+                <dt>Services</dt><dd>RabbitMQ, OpenAI, Docker Compose</dd>
+              </dl>
             </div>
           </template>
         </article>
@@ -158,16 +167,28 @@
           <div class="project-copy">
             <h3><a class="project-open" href="https://github.com/rayshivam30/RazorPay-Clone">Razorpay Clone <svg class="icon" aria-hidden="true"><use href="#up-right"/></svg></a></h3>
             <p>A payment gateway sandbox for testing card and UPI checkouts, partial refunds, and merchant settlements.</p>
-            <ul class="tags"><li>Java</li><li>Spring Boot</li><li>Redis</li><li>React</li></ul>
+            <ul class="tags"><li>Java 21</li><li>Spring Boot</li><li>React</li><li>PostgreSQL</li><li>Redis</li></ul>
           </div>
           <template>
             <div class="project-links">
               <a class="button primary" href="https://payment-gateway1-coral.vercel.app/" target="_blank" rel="noopener">Live demo <svg class="icon" aria-hidden="true"><use href="#up-right"/></svg></a>
               <a class="button" href="https://github.com/rayshivam30/RazorPay-Clone" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#github"/></svg> Source code</a>
             </div>
-            <p>I built GatewayLab to explore what happens when a payment times out and a shopper clicks “Pay” again. The backend uses Redis to recognize repeat requests and a state machine to control payment transitions.</p>
-            <p>I built the routing logic to try another gateway if the first one fails. Merchants can simulate failures, issue refunds and trace settlement entries in PostgreSQL.</p>
-            <div class="gallery"><a href="assets/projects/checkout_simulator.png" target="_blank" rel="noopener">Card, UPI and net banking checkout simulator</a></div>
+            <div class="gallery">
+              <a href="assets/projects/gatewaylab.jpg" target="_blank" rel="noopener">GatewayLab payment sandbox</a>
+              <a href="assets/projects/checkout_simulator.png" target="_blank" rel="noopener">Card, UPI and net banking checkout</a>
+            </div>
+            <div class="project-story">
+              <p>What happens when a payment times out and a shopper clicks “Pay” again? I built GatewayLab to test that case. Redis detects duplicate requests and a state machine controls which payment transitions are valid.</p>
+              <p>Merchants can simulate a gateway failure, try another route and trace refunds through settlement.</p>
+              <h3>Tech stack</h3>
+              <dl class="project-stack">
+                <dt>Backend</dt><dd>Java 21, Spring Boot 3.4, Spring Security, Spring Data JPA</dd>
+                <dt>Frontend</dt><dd>React 19, TypeScript, Vite, Tailwind CSS</dd>
+                <dt>Data</dt><dd>PostgreSQL, Redis</dd>
+                <dt>Integration</dt><dd>REST APIs, JWT, webhooks, Docker</dd>
+              </dl>
+            </div>
           </template>
         </article>
         <article id="builder" class="project">
@@ -181,16 +202,28 @@
           <div class="project-copy">
             <h3><a class="project-open" href="https://github.com/rayshivam30/AI-Powered-Full-Stack-App-Builder">AI Full-Stack App Builder <svg class="icon" aria-hidden="true"><use href="#up-right"/></svg></a></h3>
             <p>Turn a plain English prompt into a React project you can edit, preview, and export from the browser.</p>
-            <ul class="tags"><li>Spring AI</li><li>TypeScript</li><li>React</li><li>Sandpack</li></ul>
+            <ul class="tags"><li>Java 21</li><li>Spring Boot</li><li>Spring AI</li><li>React</li><li>OpenAI</li></ul>
           </div>
           <template>
             <div class="project-links">
               <a class="button primary" href="https://ai-powered-full-stack-app-builder-o.vercel.app/" target="_blank" rel="noopener">Live demo <svg class="icon" aria-hidden="true"><use href="#up-right"/></svg></a>
               <a class="button" href="https://github.com/rayshivam30/AI-Powered-Full-Stack-App-Builder" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#github"/></svg> Source code</a>
             </div>
-            <p>I used server-sent events to stream generated code from Spring Boot into a multi-file CodeMirror editor. Sandpack runs the app in the browser so you can try it while you work.</p>
-            <p>Runtime errors can go back to the model for a repair attempt. Once the preview works, you can download the entire project as a ZIP.</p>
-            <div class="gallery"><a href="assets/projects/code_editor.png" target="_blank" rel="noopener">Prompt history, generated files and React code editor</a></div>
+            <div class="gallery">
+              <a href="assets/projects/builder-preview.png" target="_blank" rel="noopener">A calculator generated from a prompt</a>
+              <a href="assets/projects/code_editor.png" target="_blank" rel="noopener">Generated React files in the code editor</a>
+            </div>
+            <div class="project-story">
+              <p>I used server-sent events to stream generated React files from Spring Boot into CodeMirror. Sandpack runs the app in the browser while you edit it.</p>
+              <p>The preview can send runtime errors back to the model for a fix. You can download the finished project as a ZIP.</p>
+              <h3>Tech stack</h3>
+              <dl class="project-stack">
+                <dt>Backend</dt><dd>Java 21, Spring Boot, Spring Security</dd>
+                <dt>Frontend</dt><dd>React, TypeScript, CodeMirror, Sandpack</dd>
+                <dt>AI</dt><dd>Spring AI, OpenAI, server-sent events</dd>
+                <dt>Storage</dt><dd>PostgreSQL, MinIO, Cloudflare R2</dd>
+              </dl>
+            </div>
           </template>
         </article>
         <article id="devnexus" class="project">
@@ -204,7 +237,7 @@
           <div class="project-copy">
             <h3><a class="project-open" href="https://github.com/rayshivam30/Dev-Nexus">DevNexus <svg class="icon" aria-hidden="true"><use href="#up-right"/></svg></a></h3>
             <p>An incident inbox that groups repeat crashes and failed GitHub builds so teams can investigate the cause.</p>
-            <ul class="tags"><li>Next.js</li><li>TypeScript</li><li>PostgreSQL</li><li>Gemini</li></ul>
+            <ul class="tags"><li>Next.js</li><li>TypeScript</li><li>Prisma</li><li>PostgreSQL</li><li>Gemini</li></ul>
           </div>
           <template>
             <div class="project-links">
@@ -212,11 +245,20 @@
               <a class="button" href="https://github.com/rayshivam30/Dev-Nexus" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#github"/></svg> Source code</a>
             </div>
             <div class="gallery">
-              <a href="assets/projects/devnexus-dashboard.jpg" target="_blank" rel="noopener">Sample incident with server metrics, logs and a suggested fix</a>
-              <a href="assets/projects/devnexus-home.jpg" target="_blank" rel="noopener">DevNexus homepage and developer documentation links</a>
+              <a href="assets/projects/devnexus-dashboard.jpg" target="_blank" rel="noopener">Sample incident, metrics and suggested fix</a>
+              <a href="assets/projects/devnexus-home.jpg" target="_blank" rel="noopener">DevNexus homepage</a>
             </div>
-            <p>I worked on the backend for this team project. I verified GitHub webhook signatures and turned failed builds into incidents that developers could track through resolution.</p>
-            <p>I also integrated Gemini to analyze crash reports and suggest likely causes and fixes. The inbox groups repeated browser errors so teams can see how often each issue recurs.</p>
+            <div class="project-story">
+              <p>I worked on the team’s original Spring Boot backend. I verified GitHub webhook signatures, turned failed builds into incidents and integrated Gemini to suggest fixes.</p>
+              <p>The current Next.js app groups repeated browser errors and streams updates as the team investigates.</p>
+              <h3>Current tech stack</h3>
+              <dl class="project-stack">
+                <dt>App</dt><dd>Next.js 16, React 19, TypeScript, Tailwind CSS</dd>
+                <dt>Data</dt><dd>Prisma, PostgreSQL, Upstash Redis</dd>
+                <dt>Events</dt><dd>TypeScript SDK, GitHub webhooks, server-sent events</dd>
+                <dt>AI</dt><dd>Google Gemini</dd>
+              </dl>
+            </div>
           </template>
         </article>
       </div>
@@ -240,19 +282,24 @@
       <div class="about-content">
         <div>
           <p>I’m Shivam, a computer science student at UIT RGPV in Bhopal, India. I expect to finish my B.Tech in May 2027. My current CGPA is 8.19 out of 10.</p>
-          <p>I like figuring out what happens when software goes wrong. Can a payment be retried safely? Can a team spot one incident in a flood of error reports? Those questions led me to build GatewayLab and work on DevNexus.</p>
+          <p>I work mostly on backends with Java and Spring Boot, and build the interfaces in React and TypeScript. For SignalDesk, I used C# and ASP.NET Core with SignalR so agents could see ticket updates as they happened.</p>
+          <p>I’m especially interested in how systems handle failure. In GatewayLab I used Redis to catch repeat payment attempts. In DevNexus I connected GitHub build failures to the team’s incident queue.</p>
           <p>I led Team SMAR to the ABV-IIITM Infotsav hackathon finals in a field of over 1,100 teams. At the Odoo Hackathon, I built a working prototype of ReWear, a clothing exchange app, in eight hours.</p>
           <p>I’ve also solved <a href="https://leetcode.com/u/rayshivam/" target="_blank" rel="noopener">400+ problems on LeetCode</a> using C++, Java and SQL.</p>
           <a class="text-link" href="assets/shivam-ray-resume.pdf" download>Download resume <svg class="icon" aria-hidden="true"><use href="#download"/></svg></a>
         </div>
-        <dl class="skills">
-          <dt>Languages</dt><dd>Java, C++, TypeScript, SQL</dd>
-          <dt>Backend</dt><dd>Spring Boot, Spring Security, Spring AI, ASP.NET Core</dd>
-          <dt>Frontend</dt><dd>React, Next.js, Tailwind CSS</dd>
-          <dt>Data</dt><dd>PostgreSQL, Redis, MySQL</dd>
-          <dt>Messaging</dt><dd>RabbitMQ, webhooks, server-sent events</dd>
-          <dt>Tools</dt><dd>Docker, Git, Maven, Postman</dd>
-        </dl>
+        <div class="toolkit">
+          <h3>Tech stack</h3>
+          <dl class="skills">
+            <dt>Languages</dt><dd>Java 21, C#, TypeScript, C++, Python, SQL</dd>
+            <dt>Backend</dt><dd>Spring Boot, Spring Security, Spring Data JPA, ASP.NET Core, FastAPI</dd>
+            <dt>Frontend</dt><dd>React, Next.js, Tailwind CSS, Vite</dd>
+            <dt>Data</dt><dd>PostgreSQL, Redis, MySQL, OpenSearch, Prisma, EF Core</dd>
+            <dt>APIs &amp; events</dt><dd>REST, JWT, RabbitMQ, SignalR, webhooks, server-sent events</dd>
+            <dt>AI</dt><dd>Spring AI, OpenAI, Google Gemini</dd>
+            <dt>Tools</dt><dd>Docker, Docker Compose, Git, Maven, Postman</dd>
+          </dl>
+        </div>
       </div>
     </section>
     <section class="section contact" id="contact" aria-labelledby="contact-title">
@@ -281,10 +328,23 @@
   <dialog id="project-dialog" aria-labelledby="detail-title">
     <div class="dialog-header">
       <h2 id="detail-title"></h2>
+      <div id="detail-actions"></div>
       <button class="icon-button dismiss" type="button" aria-label="Close project" autofocus><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button>
     </div>
     <div id="detail-body"></div>
   </dialog>
+  <template id="gallery-controls">
+    <div class="gallery-controls">
+      <span class="slide-caption" aria-live="polite"></span>
+      <a class="icon-button original" target="_blank" rel="noopener" aria-label="Open original screenshot in a new tab" title="Open original screenshot in a new tab"><svg class="icon" aria-hidden="true"><use href="#up-right"/></svg></a>
+      <button type="button" class="icon-button expand" aria-label="Enlarge screenshot" title="Enlarge screenshot">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5M9 20H4v-5"/></svg>
+      </button>
+      <button type="button" class="icon-button previous" aria-label="Previous screenshot"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
+      <span class="slide-count"></span>
+      <button type="button" class="icon-button next" aria-label="Next screenshot"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
+    </div>
+  </template>
   <dialog id="terminal" aria-labelledby="terminal-title">
     <div class="dialog-header">
       <h2 id="terminal-title">shivam@portfolio ~</h2>

@@ -97,9 +97,9 @@
         openProject(args.join(" "));
         break;
       case "skills":
-        line(label("Backend  ", "term-accent"), "Java, Spring Boot, C#, ASP.NET Core, Python, FastAPI");
-        line(label("Frontend ", "term-accent"), "TypeScript, React, Next.js");
-        line(label("Data     ", "term-accent"), "PostgreSQL, Redis, RabbitMQ, OpenSearch");
+        for (const term of document.querySelectorAll(".skills dt")) {
+          line(label(term.textContent.padEnd(15), "term-accent"), term.nextElementSibling.textContent);
+        }
         break;
       case "contact":
         line(link("shivamray4292@gmail.com", "mailto:shivamray4292@gmail.com"), " · ",

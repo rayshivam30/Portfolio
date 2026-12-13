@@ -90,34 +90,64 @@
 
   function makeGallery(gallery) {
     const slides = [...gallery.querySelectorAll("a")];
-    const controls = document.createElement("div");
-    controls.className = "gallery-controls";
-    const caption = document.createElement("span");
-    caption.setAttribute("aria-live", "polite");
-    const photo = new Image();
-    const fullSize = slides[0].cloneNode(false);
-    fullSize.append(photo);
-    fullSize.title = "Open full-size screenshot";
-    gallery.replaceChildren(fullSize, controls);
+    const controls = document.querySelector("#gallery-controls").content.firstElementChild.cloneNode(true);
+    const caption = controls.querySelector(".slide-caption");
+    const count = controls.querySelector(".slide-count");
+    const expand = controls.querySelector(".expand");
+    const original = controls.querySelector(".original");
+    // Overlap the slides so changing aspect ratios never moves the controls.
+    const preview = document.createElement("div");
+    preview.className = "preview";
+    for (const slide of slides) {
+      const photo = new Image();
+      photo.alt = slide.textContent;
+      photo.src = slide.href;
+      slide.replaceChildren(photo);
+      preview.append(slide);
+    }
+    gallery.replaceChildren(preview, controls);
     let index = 0;
     function show(offset) {
       index = (index + offset + slides.length) % slides.length;
       const slide = slides[index];
-      photo.alt = slide.textContent;
-      photo.src = fullSize.href = slide.href;
-      caption.textContent = slide.textContent;
+      slides.forEach(item => item.classList.toggle("current", item === slide));
+      caption.textContent = slide.querySelector("img").alt;
+      original.href = slide.href;
+      count.textContent = `${index + 1} / ${slides.length}`;
     }
-    controls.append(caption);
-    if (slides.length > 1) {
-      for (const direction of [-1, 1]) {
-        const button = document.createElement("button");
-        button.className = direction === -1 ? "icon-button previous" : "icon-button";
-        button.setAttribute("aria-label", direction === -1 ? "Previous screenshot" : "Next screenshot");
-        button.innerHTML = '<svg class="icon" aria-hidden="true"><use href="#arrow"/></svg>';
-        button.addEventListener("click", () => show(direction));
-        controls.append(button);
+    function zoom(enlarged) {
+      viewer.classList.toggle("zoomed", enlarged);
+      expand.title = enlarged ? "Restore project view" : "Enlarge screenshot";
+      expand.setAttribute("aria-label", expand.title);
+
+      controls.querySelector(".expand path").setAttribute("d", enlarged
+        ? "M4 9h5V4m6 0v5h5m0 6h-5v5M9 20v-5H4"
+        : "M4 9V4h5m6 0h5v5m0 6v5h-5M9 20H4v-5");
+      viewer.scrollTop = 0;
+    }
+    preview.addEventListener("click", event => {
+      if (event.target === preview || matchMedia("(max-width: 760px)").matches) return;
+      if (viewer.classList.contains("zoomed") || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      zoom(true);
+    });
+    expand.addEventListener("click", () => zoom(!viewer.classList.contains("zoomed")));
+    controls.querySelector(".previous").addEventListener("click", () => show(-1));
+    controls.querySelector(".next").addEventListener("click", () => show(1));
+    viewer.onkeydown = event => {
+      if (event.altKey || event.metaKey || event.ctrlKey) return;
+      if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
+        event.preventDefault();
+        show(event.key === "ArrowLeft" ? -1 : 1);
       }
-    }
+    };
+    viewer.oncancel = event => {
+      if (viewer.classList.contains("zoomed")) {
+        event.preventDefault();
+        zoom(false);
+      }
+    };
+    zoom(false);
     show(0);
   }
 
@@ -131,10 +161,10 @@
         event.preventDefault();
         const body = viewer.querySelector("#detail-body");
         viewer.querySelector("#detail-title").textContent = link.textContent.trim();
-        body.replaceChildren(card.querySelector(".tags").cloneNode(true),
-          card.querySelector("template").content.cloneNode(true));
-        const gallery = body.querySelector(".gallery");
-        if (gallery) makeGallery(gallery);
+        const detail = card.querySelector("template").content.cloneNode(true);
+        viewer.querySelector("#detail-actions").replaceChildren(detail.querySelector(".project-links"));
+        body.replaceChildren(detail);
+        makeGallery(body.querySelector(".gallery"));
         viewer.showModal();
         viewer.scrollTop = 0;
       });
